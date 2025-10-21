@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Narpavi Engineering & Consultancy — Capabilities</title>
+    <meta name="description" content="Narpavi Engineering & Consultancy - Multi-disciplinary engineering design, process, mechanical, piping, instrumentation, fire & safety, procurement and more. Chennai.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <style>
+        /* ---------- CSS Variables for Light/Dark Mode ---------- */
+        :root {
+            --primary: #005792;
+            --primary-dark: #00385e;
+            --secondary: #00a8cc;
+            --accent: #ff6b35;
+            --text: #142027;
+            --text-light: #6b7280;
+            --bg: #f4f7fb;
+            --card: #ffffff;
+            --header-bg: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            --shadow: 0 8px 30px rgba(6,30,50,0.12);
+            --shadow-light: 0 4px 12px rgba(6,20,30,0.06);
+            --border: rgba(0,0,0,0.06);
+            --glass: rgba(255,255,255,0.7);
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --primary: #3aa0d8;
+            --primary-dark: #01588a;
+            --secondary: #00c6ff;
+            --accent: #ff8c5a;
+            --text: #e0e0e0;
+            --text-light: #a0aec0;
+            --bg: #121a21;
+            --card: #1a252f;
+            --header-bg: linear-gradient(135deg, #0a1f2e, #0d2b3e);
+            --shadow: 0 8px 30px rgba(0,0,0,0.3);
+            --shadow-light: 0 4px 12px rgba(0,0,0,0.2);
+            --border: rgba(255,255,255,0.08);
+            --glass: rgba(26, 37, 47, 0.7);
+        }
+
+        /* ---------- Basic reset & typography ---------- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--secondary);
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ---------- Layout ---------- */
+        .wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ---------- Header ---------- */
+        header.site-header {
+            background: var(--header-bg);
+            color: white;
+            padding: 36px 0;
+            border-radius: 0 0 14px 14px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header.site-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+
+        .site-header .top {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .logo {
+            width: 72px;
+            height: 72px;
+            border-radius: 12px;
+            background: linear-gradient(45deg, var(--primary-dark), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 20px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .brand h1 {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .brand p {
+            font-size: 13px;
+            opacity: 0.95;
+            margin: 0;
+        }
+
+        .contact-top {
+            text-align: right;
+            font-size: 14px;
+        }
+
+        .contact-top a {
+            color: rgba(255,255,255,0.95);
+            font-weight: 600;
+        }
+
+        .contact-top a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-left: 15px;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.2);
+            transform: rotate(15deg);
+        }
+
+        /* ---------- Navigation ---------- */
+        nav.site-nav {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 18px;
+            position: relative;
+            z-index: 1;
+            flex-wrap: wrap;
+        }
+
+        nav.site-nav a {
+            color: rgba(255,255,255,0.95);
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav.site-nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        nav.site-nav a:hover::before {
+            left: 100%;
+        }
+
+        nav.site-nav a:hover {
+            background: rgba(255,255,255,0.06);
+            transform: translateY(-2px);
+        }
+
+        /* ---------- Hero Section ---------- */
+        .hero {
+            margin-top: 28px;
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 28px;
+            align-items: stretch;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-card {
+            background: var(--glass);
+            padding: 26px;
+            border-radius: 12px;
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: var(--transition);
+        }
+
+        .hero-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .hero h2 {
+            font-size: 28px;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .hero p.lead {
+            color: rgba(255,255,255,0.9);
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+
+        .key-stats {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .stat {
+            background: rgba(255,255,255,0.08);
+            padding: 12px 14px;
+            border-radius: 10px;
+            transition: var(--transition);
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .stat:hover {
+            background: rgba(255,255,255,0.12);
+            transform: translateY(-3px);
+        }
+
+        .stat h3 {
+            font-size: 18px;
+            color: white;
+        }
+
+        .stat p {
+            font-size: 12px;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .cta-box {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 18px;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+        }
+
+        .cta-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .cta-box h3 {
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .cta-box p {
+            color: var(--text-light);
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-btn:hover::before {
+            left: 100%;
+        }
+
+        .cta-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .cta-sub {
+            display: block;
+            margin-top: 8px;
+            color: var(--text-light);
+            font-size: 13px;
+        }
+
+        /* ---------- Sections ---------- */
+        section.card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 26px;
+            margin-top: 20px;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+            border: 1px solid var(--border);
+        }
+
+        section.card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        h2.section-title {
+            color: var(--primary-dark);
+            margin-bottom: 14px;
+            text-align: left;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        h2.section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        /* Services grid */
+        .grid {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        }
+
+        .service {
+            padding: 14px;
+            border-radius: 10px;
+            background: linear-gradient(180deg, var(--card), var(--bg));
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .service::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .service:hover::before {
+            width: 6px;
+            background: var(--accent);
+        }
+
+        .service:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .service h4 {
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .service p {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* Detailed Service View */
+        .service-detail {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: var(--bg);
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .service-detail.active {
+            display: block;
+        }
+
+        .service-detail h3 {
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+
+        .service-detail ul {
+            color: var(--text-light);
+            margin-left: 20px;
+            line-height: 1.7;
+        }
+
+        .service-detail li {
+            margin-bottom: 8px;
+        }
+
+        /* Accordion style for long lists */
+        .accordion {
+            margin-top: 12px;
+        }
+
+        .acc-item {
+            border-top: 1px dashed var(--border);
+            padding: 12px 0;
+            transition: var(--transition);
+        }
+
+        .acc-item:hover {
+            border-color: var(--primary);
+        }
+
+        .acc-item summary {
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 15px;
+            outline: none;
+            transition: var(--transition);
+            position: relative;
+            padding-right: 30px;
+        }
+
+        .acc-item summary::after {
+            content: '+';
+            position: absolute;
+            right: 0;
+            top: 0;
+            font-size: 18px;
+            transition: var(--transition);
+        }
+
+        .acc-item[open] summary::after {
+            content: '-';
+        }
+
+        .acc-item summary:hover {
+            color: var(--primary);
+        }
+
+        .acc-item p {
+            color: var(--text-light);
+            margin-top: 8px;
+            font-size: 14px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Team */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .person {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 12px;
+            border-radius: 10px;
+            background: var(--bg);
+            transition: var(--transition);
+            border: 1px solid var(--border);
+        }
+
+        .person:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .avatar {
+            width: 84px;
+            height: 84px;
+            border-radius: 12px;
+            overflow: hidden;
+            flex-shrink: 0;
+            border: 3px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .person:hover .avatar {
+            border-color: var(--accent);
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .person:hover .avatar img {
+            transform: scale(1.05);
+        }
+
+        .person h4 {
+            margin: 0 0 6px;
+            font-size: 16px;
+        }
+
+        .person p.role {
+            color: var(--text-light);
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .person p.bio {
+            font-size: 13px;
+            color: var(--text);
+            line-height: 1.35;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 20px;
+        }
+
+        .contact-info p {
+            margin-bottom: 8px;
+            color: var(--text-light);
+        }
+
+        .form input, .form textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 10px;
+            font-size: 14px;
+            background: var(--bg);
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        .form input:focus, .form textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 102, 161, 0.1);
+        }
+
+        .form button {
+            background: var(--primary);
+            color: white;
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .form button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .small {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 30px;
+            padding: 18px;
+            text-align: center;
+            color: var(--text-light);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+        }
+
+        footer strong {
+            color: var(--primary-dark);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: var(--card);
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--primary);
+        }
+
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1001;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* Image Gallery */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            height: 150px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Loader */
+        .loader {
+            width: 30px;
+            height: 30px;
+            margin: 10px auto;
+            border: 3px solid #ccc;
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .status {
+            text-align: center;
+            font-weight: 600;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.55);
+            color: #fff;
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        
+        .sub-title {
+            margin-top: 40px;
+            text-align: center;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+        }
+        
+        .lightbox .close {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 980px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .wrap {
+                padding: 12px;
+            }
+            .site-header .top {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            .contact-top {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .key-stats {
+                flex-direction: column;
+            }
+            .stat {
+                min-width: 100%;
+            }
+            nav.site-nav {
+                gap: 8px;
+            }
+            nav.site-nav a {
+                padding: 8px 12px;
+                font-size: 13px;
+            }
+            .image-gallery {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .theme-toggle, .back-to-top, .cta-box, .form {
+                display: none !important;
+            }
+            
+            body {
+                background: white;
+                color: black;
+            }
+            
+            .card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Back to top button -->
+<div class="back-to-top" id="backToTop">
+    <i class="fas fa-chevron-up"></i>
+</div>
+
+<!-- Notification -->
+<div class="notification" id="notification">
+    <span id="notificationText">Message sent successfully!</span>
+</div>
+
+<!-- ---------- HEADER ---------- -->
+<header class="site-header" role="banner">
+    <div class="wrap">
+        <div class="top">
+            <div class="brand">
+                <div class="logo">NE&C</div>
+                <div>
+                    <h1>Narpavi Engineering & Consultancy</h1>
+                    <p>Comprehensive Engineering Solutions — Oil & Gas, Storage Terminals & Process Plants</p>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center;">
+                <div class="contact-top">
+                    <div><strong>V DEEPA / Narpavi Engg</strong></div>
+                    <div><a href="tel:+918925531901">+91-89255 31901</a> • <a href="mailto:deepavenkatesan83@gmail.com">deepavenkatesan83@gmail.com</a></div>
+                </div>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="#about">About</a>
+            <a href="#domains">Domains</a>
+            <a href="#services">Services</a>
+            <a href="#software">Software</a>
+            <a href="#personnel">Team</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="hero" style="margin-top:22px;">
+            <div class="hero-card">
+                <h2 style="color:white">Engineering Design Services — NARPAVI ENGINEERING & CONSULTANCY</h2>
+                <p class="lead">We are a fast-growing multidisciplinary engineering consultancy based in Chennai, offering end-to-end engineering design, procurement support, HAZOP facilitation, process simulation, pipe stress analysis and more — for Oil & Gas, Petrochemical, Storage Terminals, Power and Industrial process plants.</p>
+
+                <div class="key-stats" aria-hidden="true">
+                    <div class="stat"><h3>Global Projects</h3><p>Executed in India, Malaysia, Singapore, Middle East</p></div>
+                    <div class="stat"><h3>Clients</h3><p>Owner Operators, EPCs, Design Consultants & Fabricators</p></div>
+                    <div class="stat"><h3>Core Verticals</h3><p>Process • Mechanical • Piping • Instrumentation • Fire & Safety</p></div>
+                </div>
+            </div>
+
+            <aside class="cta-box" aria-label="Quick contact">
+                <h3>Ready to discuss a project?</h3>
+                <p>Send a quick brief to <strong>deepavenkatesan83@gmail.com</strong> or call <strong>+91-89255 31901</strong>.</p>
+                <button class="cta-btn" id="heroEmailBtn">Email Us</button>
+                <div class="cta-sub">We offer FEED, Basic & Detailed Engineering, Pre-Bid Engineering and Procurement Support.</div>
+            </aside>
+        </div>
+    </div>
+</header>
+
+<!-- ---------- ABOUT ---------- -->
+<main class="wrap" role="main">
+    <section id="about" class="card" aria-labelledby="about-title">
+        <h2 id="about-title" class="section-title">About Narpavi Engineering & Consultancy</h2>
+        <p><strong>Narpavi Engineering & Consultancy (NE&C)</strong> is a multidisciplinary engineering consultancy located in Chennai. We offer comprehensive engineering solutions across Oil & Gas, Storage Terminals and Process Plants by using modern tools and technologies to deliver Basic & Detailed Engineering, Pre-Bid Engineering, Procurement support, HAZOP facilitation, Process Simulation, Transient & Pipe Stress analysis, HSE case development and more.</p>
+
+        <div style="display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:18px">
+            <div>
+                <h4 style="color:var(--primary-dark);margin-bottom:8px">We work with</h4>
+                <ul style="color:var(--text-light);line-height:1.7">
+                    <li>Owner Operators</li>
+                    <li>EPC Companies</li>
+                    <li>Design Consultants</li>
+                    <li>Fabricators</li>
+                </ul>
+
+                <h4 style="color:var(--primary-dark);margin-top:12px;margin-bottom:8px">Our Deliverables</h4>
+                <ul style="color:var(--text-light);line-height:1.7">
+                    <li>Basic & Detail Engineering</li>
+                    <li>Procurement Engineering & Vendor Drawings Checking</li>
+                    <li>3D Modelling, Isometrics & Fabrication Drawings</li>
+                    <li>HAZOP Facilitation & HSE Case Development</li>
+                </ul>
+            </div>
+
+            <div style="border-radius:10px;overflow:hidden;box-shadow:0 8px 28px rgba(6,30,50,0.06)">
+                <img alt="Engineering Illustration" src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80">
+            </div>
+        </div>
+    </section>
+
+    <!-- ---------- DOMAINS ---------- -->
+    <section id="domains" class="card" aria-labelledby="domains-title">
+        <h2 id="domains-title" class="section-title">Domain Expertise</h2>
+        <div class="grid" style="margin-top:8px">
+            <div class="service" data-service="oil-gas">
+                <h4>Oil & Gas</h4>
+                <p>Onshore & Offshore projects, facilities design and supporting packages for process and safety systems.</p>
+            </div>
+            <div class="service" data-service="storage-terminal">
+                <h4>Storage & Terminals</h4>
+                <p>Tank farms, terminals, piping networks and procurement support for storage solutions.</p>
+            </div>
+            <div class="service" data-service="petrochemical">
+                <h4>Petrochemical & Chemical</h4>
+                <p>Process design, equipment sizing, HAZOP and safety engineering for chemical plants.</p>
+            </div>
+            <div class="service" data-service="power">
+                <h4>Power & Utilities</h4>
+                <p>Heat exchangers, piping layout, equipment sizing and mechanical engineering services for power plants.</p>
+            </div>
+            <div class="service" data-service="pulp-paper">
+                <h4>Pulp & Paper / Specialty Plants</h4>
+                <p>Process improvement, equipment selection and detailed engineering support.</p>
+            </div>
+        </div>
+
+        <!-- Detailed domain descriptions -->
+        <div id="oil-gas-detail" class="service-detail">
+            <h3>Oil & Gas Engineering Services</h3>
+            <p>We provide comprehensive engineering solutions for both onshore and offshore oil and gas facilities:</p>
+            <ul>
+                <li>Process design and optimization for upstream, midstream, and downstream facilities</li>
+                <li>Facilities engineering including separation, compression, and treatment systems</li>
+                <li>Pipeline design and integrity management</li>
+                <li>Safety system design including emergency shutdown systems</li>
+                <li>HAZOP studies and risk assessment</li>
+                <li>Equipment specification and selection</li>
+            </ul>
+        </div>
+
+        <div id="storage-terminal-detail" class="service-detail">
+            <h3>Storage & Terminal Engineering Services</h3>
+            <p>Our expertise in storage and terminal facilities includes:</p>
+            <ul>
+                <li>Tank farm layout and design</li>
+                <li>Terminal operations optimization</li>
+                <li>Loading/unloading facilities design</li>
+                <li>Piping network design and analysis</li>
+                <li>Safety and environmental compliance</li>
+                <li>Fire protection system design</li>
+            </ul>
+        </div>
+
+        <div id="petrochemical-detail" class="service-detail">
+            <h3>Petrochemical & Chemical Engineering Services</h3>
+            <p>We offer specialized engineering services for petrochemical and chemical plants:</p>
+            <ul>
+                <li>Process design and optimization</li>
+                <li>Equipment sizing and specification</li>
+                <li>HAZOP facilitation and safety engineering</li>
+                <li>Material selection and corrosion management</li>
+                <li>Utility system design</li>
+                <li>Environmental compliance and emissions control</li>
+            </ul>
+        </div>
+
+        <div id="power-detail" class="service-detail">
+            <h3>Power & Utilities Engineering Services</h3>
+            <p>Our power and utilities engineering capabilities include:</p>
+            <ul>
+                <li>Heat exchanger design and specification</li>
+                <li>Piping layout and stress analysis</li>
+                <li>Equipment sizing and selection</li>
+                <li>Mechanical engineering services</li>
+                <li>Utility system optimization</li>
+                <li>Cogeneration and combined cycle power plants</li>
+            </ul>
+        </div>
+
+        <div id="pulp-paper-detail" class="service-detail">
+            <h3>Pulp & Paper / Specialty Plants Engineering Services</h3>
+            <p>We provide engineering solutions for pulp, paper, and specialty process plants:</p>
+            <ul>
+                <li>Process improvement and optimization</li>
+                <li>Equipment selection and specification</li>
+                <li>Detailed engineering support</li>
+                <li>Material handling system design</li>
+                <li>Energy efficiency improvements</li>
+                <li>Environmental compliance and waste treatment</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ---------- RANGE OF SERVICES ---------- -->
+    <section id="services" class="card" aria-labelledby="services-title">
+        <h2 id="services-title" class="section-title">Range of Services</h2>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+            <div>
+                <h4 style="color:var(--primary-dark)">Engineering Consulting</h4>
+                <p class="small">Basic & Detailed Engineering, Pre-Bid Engineering, Procurement support, 3D Modelling/CAD, 2D drawing conversion and As-built engineering.</p>
+
+                <h4 style="color:var(--primary-dark);margin-top:12px">Performing Engineering Services</h4>
+                <ul style="color:var(--text-light);line-height:1.7">
+                    <li>Basic & Detail Engineering</li>
+                    <li>Pre-Bid & Procurement Engineering</li>
+                    <li>HAZOP Facilitation & HSE Case Development</li>
+                    <li>Process Simulation & Transient Studies</li>
+                    <li>Pipe Stress Analysis</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 style="color:var(--primary-dark)">3D Modelling & CAD</h4>
+                <p class="small">SP3D / PDMS / PDS / CADWorx / Plant 3D / Tekla. We provide modelling, isometrics and clash checking.</p>
+
+                <h4 style="color:var(--primary-dark);margin-top:12px">Procurement & Vendor Support</h4>
+                <p class="small">Vendor drawing review, MTOs, Datasheets, vendor coordination and procurement assistance for equipment and packages.</p>
+            </div>
+        </div>
+
+        <!-- detailed accordion for long lists -->
+        <div class="accordion" aria-hidden="false" style="margin-top:14px">
+            <details class="acc-item">
+                <summary>Process Engineering — Detailed Capabilities</summary>
+                <p>
+                    FEED, Basic & Detailed Engineering, Pre-Bid Engineering, Conceptual study, Adequacy study, PFD/HMB/UFD/PID, Hydraulic & pump head calculations, Equipment sizing (HE, tank, separators), heat loss/gain calculations, safety valve sizing, process simulation, transient study, blowdown & depressurization study, process & instrument datasheets.
+                </p>
+            </details>
+
+            <details class="acc-item">
+                <summary>Mechanical & Piping — Detailed Capabilities</summary>
+                <p>
+                    Basic and detailed engineering & design, equipment layouts, piping layouts, GA drawings, clash checking, pipe & special supports, stress analysis, FEA, FIV & AIV, surge analysis, isometrics, BOM, fabrication drawings, 3D modelling, piping materials and specifications.
+                </p>
+            </details>
+
+            <details class="acc-item">
+                <summary>Instrumentation & Control — Detailed Capabilities</summary>
+                <p>
+                    Instrument index, specifications & datasheets, control valve sizing, cause & effect charts, F&G and cable tray layouts, loop & hook-up drawings, logic & wiring diagrams, installation drawings, MTO.
+                </p>
+            </details>
+
+            <details class="acc-item">
+                <summary>Fire & Safety</summary>
+                <p>
+                    HAZOP facilitation, HSE case development, fire fighting facility design, safety studies and recommendations to meet statutory and client requirements.
+                </p>
+            </details>
+        </div>
+    </section>
+
+    <!-- ---------- OFFERINGS & CAPABILITY ---------- -->
+    <section id="software" class="card" aria-labelledby="software-title">
+        <h2 id="software-title" class="section-title">Engineering Software & Resources</h2>
+        <p class="small">We use industry-standard software for analysis, modelling and detailed engineering.</p>
+
+        <div style="margin-top:12px" class="grid">
+            <div class="service">
+                <h4>Process Software</h4>
+                <p>PIPENET • ASPEN TECH • HTRI — for process simulation, sizing and heat exchanger calculations.</p>
+            </div>
+            <div class="service">
+                <h4>Piping & 3D Modelling</h4>
+                <p>SP 3D / PDMS / PDS / CADWorx • AutoPlant 2D & 3D — for plant models, layouts and isometrics.</p>
+            </div>
+            <div class="service">
+                <h4>Mechanical & Structural Tools</h4>
+                <p>PV Elite • TANK • ANSYS • AutoCAD • MicroStation — for equipment and structural analysis.</p>
+            </div>
+            <div class="service">
+                <h4>Instrumentation</h4>
+                <p>SP Instrumentation, AutoCAD — for instrument drawings, indexes and hook-ups.</p>
+            </div>
+        </div>
+    </section>
+
+  <!-- ---------- NEC ENGINEERING DOMAINS ---------- -->
+<section id="domains" class="card" aria-labelledby="domains-title">
+  <h2 id="domains-title" class="section-title">Domain Expertise & Range of Services</h2>
+  <p class="small">Our engineering expertise spans across multiple industries with proven project execution capabilities.</p>
+
+  <div class="gallery-grid">
+    <div class="gallery-item"><img src="oil and gas.jpg" alt="Oil & Gas"><div class="overlay"><h3>Oil & Gas</h3></div></div>
+    <div class="gallery-item"><img src="power.jpg" alt="Power"><div class="overlay"><h3>Power</h3></div></div>
+    <div class="gallery-item"><img src="storage and terminals.jpg" alt="Storage & Terminal"><div class="overlay"><h3>Storage & Terminal</h3></div></div>
+    <div class="gallery-item"><img src="M:\nec website\petrochemical.jpg" alt="Petrochemical"><div class="overlay"><h3>Petrochemical</h3></div></div>
+    <div class="gallery-item"><img src="pulp and paper.jpg" alt="Pulp & Paper"><div class="overlay"><h3>Pulp & Paper</h3></div></div>
+    <div class="gallery-item"><img src="chemicals.jpg" alt="Chemicals"><div class="overlay"><h3>Chemicals</h3></div></div>
+  </div>
+
+  <h3 class="sub-title">Engineering Services</h3>
+  <div class="gallery-grid small">
+    <div class="gallery-item"><img src="engineering consulting.jpg" alt="Engineering Consulting"><div class="overlay"><h3>Engineering Consulting</h3></div></div>
+    <div class="gallery-item"><img src="download.jpg" alt="Basic & Detailed Engineering"><div class="overlay"><h3>Basic & Detailed Engineering</h3></div></div>
+    <div class="gallery-item"><img src="procurement support.jpg" alt="Procurement Support"><div class="overlay"><h3>Procurement Support</h3></div></div>
+    <div class="gallery-item"><img src="CAD.jpg" alt="3D Modelling / CAD"><div class="overlay"><h3>3D Modelling / CAD</h3></div></div>
+  </div>
+</section>
+
+<style>
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+.gallery-item:hover {
+  transform: scale(1.05);
+}
+.gallery-item img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+.overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0,0,0,0.55);
+  color: #fff;
+  text-align: center;
+  padding: 10px;
+  font-weight: bold;
+  font-size: 1rem;
+}
+.sub-title {
+  margin-top: 40px;
+  text-align: center;
+  color: var(--accent);
+  font-weight: bold;
+}
+</style>
+
+<script>
+// Optional lightbox view
+document.querySelectorAll('.gallery-item img').forEach(img => {
+  img.addEventListener('click', () => {
+    const lightbox = document.createElement('div');
+    lightbox.classList.add('lightbox');
+    lightbox.innerHTML = `<img src="${img.src}" alt=""><span class="close">&times;</span>`;
+    document.body.appendChild(lightbox);
+    lightbox.querySelector('.close').addEventListener('click', () => lightbox.remove());
+  });
+});
+</script>
+
+<style>
+.lightbox {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+.lightbox img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 10px;
+}
+.lightbox .close {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  color: white;
+  font-size: 40px;
+  cursor: pointer;
+}
+</style>
+
+
+    <!-- ---------- DETAILED DISCIPLINE CAPABILITIES ---------- -->
+    <section id="discipline" class="card" aria-labelledby="discipline-title">
+        <h2 id="discipline-title" class="section-title">Discipline Capabilities (Detailed)</h2>
+
+        <div class="grid" style="margin-top:12px">
+            <div class="service">
+                <h4>Process</h4>
+                <p>FEED, PFD, PID, equipment sizing, transient analysis, process simulation, blowdown & depressurization studies, pump and hydraulic calculations.</p>
+            </div>
+            <div class="service">
+                <h4>Piping</h4>
+                <p>Pipe routing, isometrics, stress analysis (CAESAR II), supports, MTO, specification and fabrication drawings.</p>
+            </div>
+            <div class="service">
+                <h4>Mechanical</h4>
+                <p>Static & rotating equipment layouts, GA drawings, FEA, vendor drawings checking, fabrication drawings and BOM.</p>
+            </div>
+            <div class="service">
+                <h4>Instrumentation</h4>
+                <p>Instrument index, loop diagrams, cause & effect, wiring diagrams, control logic and instrument datasheets.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ---------- KEY PERSONNEL ---------- -->
+    <section id="personnel" class="card" aria-labelledby="personnel-title">
+        <h2 id="personnel-title" class="section-title">Leadership</h2>
+        <p class="small">Experienced leadership with decades of domain expertise.</p>
+
+        <div class="team-grid" style="margin-top:12px">
+            <div class="person">
+                <div class="avatar"><img alt="Deepa Venkatesan" src="M:\nec website\deepa (2).jpg"></div>
+                <div>
+                    <h4>Deepa Venkatesan - Managing Director</h4>
+                    <p class="role">Holding the company for 20+ years — Off Shore & On-Shore projects, Petroleum & Petrochemical, Storage Tank Terminals, Firefighting.</p>
+                    <p class="bio">Leads process engineering and has extensive experience in project execution across India, East Asia and the Middle East.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ---------- COMPLETE LISTS (PDF contents) ---------- -->
+    <section class="card" aria-labelledby="full-list-title">
+        <h2 id="full-list-title" class="section-title">Complete Services & Technical Offerings</h2>
+
+        <p class="small">Below is a comprehensive capture of the capabilities listed in your PDF (organized for readability):</p>
+
+        <ul style="margin-top:10px;color:var(--text-light);line-height:1.75">
+            <li><strong>Basic & Detailed Engineering</strong> — FEED, Basic and Detailed Engineering & Design for equipment and piping systems.</li>
+            <li><strong>Pre-Bid Engineering</strong> — Bid assistance, conceptual studies, adequacy studies and pre-bid documentation.</li>
+            <li><strong>Procurement Engineering</strong> — Datasheets, vendor drawings checking, vendor coordination and procurement assistance.</li>
+            <li><strong>Process Simulation & Studies</strong> — Process simulation (Aspen, HTRI), transient studies, blowdown & depressurization studies.</li>
+            <li><strong>Pipe Stress Analysis</strong> — CAESAR II based analysis and piping stress studies.</li>
+            <li><strong>3D Modelling</strong> — SP3D / PDMS / PDS / CADWorx / Plant 3D / Tekla for plant modelling and clash checking.</li>
+            <li><strong>2D Drawings & Conversion</strong> — AutoCAD, MicroStation, SP-PID conversions and as-built engineering.</li>
+            <li><strong>Mechanical</strong> — Equipment sizing, FEA, PV Elite, TANK, ANSYS and fabrication drawings.</li>
+            <li><strong>Instrumentation</strong> — Instrument index, loop & hook up drawings, wiring & logic diagrams, instrument datasheets.</li>
+            <li><strong>Fire & Safety</strong> — HAZOP facilitation, HSE case development, fire & safety engineering and firefighting facility design.</li>
+        </ul>
+
+        <div style="margin-top:20px; text-align: center;">
+            <button id="downloadPdf" class="cta-btn" style="padding: 12px 24px;">
+                <i class="fas fa-download" style="margin-right: 8px;"></i> Download Full Capabilities PDF
+            </button>
+            <p class="small" style="margin-top: 8px;">Get our complete capabilities document with detailed service offerings</p>
+        </div>
+    </section>
+
+    <!-- ---------- CONTACT & MAP ---------- -->
+    <section id="contact" class="card" aria-labelledby="contact-title">
+        <h2 id="contact-title" class="section-title">Contact & Location</h2>
+
+        <div class="contact-grid" style="margin-top:12px">
+            <div class="contact-info">
+                <p><strong>Office</strong></p>
+                <p>B2, 1st Street, Vijayalakshimi Nagar, Nanmangalam, Chennai - 129</p>
+
+                <p style="margin-top:12px"><strong>Phone</strong></p>
+                <p><a href="tel:+918925531901">+91-89255 31901</a></p>
+
+                <p style="margin-top:12px"><strong>Email</strong></p>
+                <p><a href="mailto:deepavenkatesan83@gmail.com">deepavenkatesan83@gmail.com</a></p>
+
+                <p style="margin-top:12px"><strong>Executed Projects</strong></p>
+                <p class="small">Projects executed across India, Malaysia, Singapore and the Middle East.</p>
+
+                <div style="margin-top:18px">
+                    <button id="proposalBtn" class="cta-btn" style="padding: 12px 18px;">
+                        <i class="fas fa-file-alt" style="margin-right: 8px;"></i> Request Proposal
+                    </button>
+                    <div class="small" style="margin-top:8px">Get a detailed proposal for your project requirements.</div>
+                </div>
+            </div>
+
+            <div>
+                <div style="border-radius:10px;overflow:hidden;border:1px solid var(--border)">
+                    <!-- Google Maps embed for the address -->
+                    <iframe 
+                        width="100%" height="320" style="border:0" 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3889.090058025756!2d80.1764096!3d12.9405611!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525fd30d9176ef%3A0x4123fb9811b9f1f4!2sNarpavi%20illam!5e0!3m2!1sen!2sin!4v1697212345678!5m2!1sen!2sin"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+
+                <div style="margin-top:12px" class="form">
+                    <label class="small">Send us a message</label>
+                    <input id="f-name" placeholder="Your name" />
+                    <input id="f-email" placeholder="Email address" />
+                    <textarea id="f-msg" rows="5" placeholder="Describe your project or query"></textarea>
+                    <button id="sendEmail">Send Message</button>
+                    <div id="sendLoader" class="loader" style="display:none;"></div>
+                    <p id="sendStatus" class="small status"></p>
+                    <p class="small" style="margin-top:8px">We will get back to you promptly. Phone: <a href="tel:+918925531901">+91-89255 31901</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ---------- FOOTER ---------- -->
+    <footer>
+        <div style="max-width:1200px;margin:0 auto;padding:6px 20px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                <div>&copy; <strong>Narpavi Engineering & Consultancy</strong> — All rights reserved. Designed by Stark InnovationZ</div>
+                <div class="small">For enquiries: <a href="mailto:deepavenkatesan83@gmail.com">deepavenkatesan83@gmail.com</a> • Tel: +91-89255 31901</div>
+            </div>
+        </div>
+    </footer>
+</main>
+
+<!-- ---------- MODAL FOR PROPOSAL REQUEST ---------- -->
+<div class="modal" id="proposalModal">
+    <div class="modal-content">
+        <span class="close-modal" id="closeModal">&times;</span>
+        <h3 style="color: var(--primary-dark); margin-bottom: 15px;">Request a Proposal</h3>
+        <p class="small" style="margin-bottom: 20px;">Please provide your details and project requirements. We'll prepare a customized proposal for you.</p>
+
+        <div class="form">
+            <input id="p-name" placeholder="Your name" />
+            <input id="p-company" placeholder="Company name" />
+            <input id="p-email" placeholder="Email address" />
+            <input id="p-phone" placeholder="Phone number" />
+            <textarea id="p-requirements" rows="4" placeholder="Project requirements and scope"></textarea>
+            <button id="submitProposal">Submit Request</button>
+            <div id="proposalLoader" class="loader" style="display:none;"></div>
+            <p id="proposalStatus" class="small status"></p>
+        </div>
+    </div>
+</div>
+
+<!-- ---------- SCRIPTS ---------- -->
+<script>
+    // Initialize EmailJS
+    (function(){
+        emailjs.init("hj9NKHhMmaiqBcY2U");
+    })();
+
+    // Theme toggle functionality
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = themeToggle.querySelector('i');
+    
+    // Check for saved theme or prefer-color-scheme
+    const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    updateThemeIcon(savedTheme);
+    
+    themeToggle.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        updateThemeIcon(newTheme);
+    });
+    
+    function updateThemeIcon(theme) {
+        themeIcon.className = theme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+    }
+
+    // Smooth scrolling for nav links
+    document.querySelectorAll('nav.site-nav a').forEach(a => {
+        a.addEventListener('click', e => {
+            e.preventDefault();
+            const id = a.getAttribute('href').slice(1);
+            const el = document.getElementById(id);
+            if (el) {
+                const headerHeight = document.querySelector('header.site-header').offsetHeight;
+                const offsetTop = el.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // Back to top button
+    const backToTop = document.getElementById('backToTop');
+    
+    window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 300) {
+            backToTop.classList.add('visible');
+        } else {
+            backToTop.classList.remove('visible');
+        }
+    });
+    
+    backToTop.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+
+    // Service detail functionality
+    document.querySelectorAll('.service').forEach(service => {
+        service.addEventListener('click', () => {
+            const serviceId = service.getAttribute('data-service');
+            if (serviceId) {
+                // Hide all service details
+                document.querySelectorAll('.service-detail').forEach(detail => {
+                    detail.classList.remove('active');
+                });
+                
+                // Show the selected service detail
+                const detailElement = document.getElementById(`${serviceId}-detail`);
+                if (detailElement) {
+                    detailElement.classList.add('active');
+                    
+                    // Scroll to the detail section
+                    detailElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                }
+            }
+        });
+    });
+
+    // Notification function
+    function showNotification(message, isError = false) {
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notificationText');
+        
+        notificationText.textContent = message;
+        notification.style.background = isError ? '#e74c3c' : 'var(--primary)';
+        notification.classList.add('show');
+        
+        setTimeout(() => {
+            notification.classList.remove('show');
+        }, 4000);
+    }
+
+    // Show loader and status function
+    function showLoader(loaderId, statusId, message, color) {
+        const loader = document.getElementById(loaderId);
+        const status = document.getElementById(statusId);
+        loader.style.display = "none";
+        status.style.color = color;
+        status.textContent = message;
+        status.style.display = "block";
+        status.animate([{opacity:0},{opacity:1}], {duration:600, fill:'forwards'});
+    }
+
+    // Contact form action
+    document.getElementById("sendEmail").addEventListener("click", function() {
+        const name = document.getElementById('f-name').value.trim();
+        const email = document.getElementById('f-email').value.trim();
+        const msg = document.getElementById('f-msg').value.trim();
+        
+        if (!name || !email || !msg) {
+            showNotification('Please enter name, email and message.', true);
+            return;
+        }
+
+        document.getElementById("sendLoader").style.display = "block";
+        document.getElementById("sendStatus").style.display = "none";
+
+        emailjs.send("service_b7tmal8", "template_contact", {
+            from_name: name,
+            from_email: email,
+            message: msg,
+            to_email: "arunganesh0811@gmail.com",
+            to_phone: "9486043621"
+        }).then(() => {
+            showLoader("sendLoader", "sendStatus", "✅ Message Sent Successfully!", "green");
+            document.getElementById('f-name').value = '';
+            document.getElementById('f-email').value = '';
+            document.getElementById('f-msg').value = '';
+        }).catch(() => {
+            showLoader("sendLoader", "sendStatus", "❌ Failed to send. Try again.", "red");
+        });
+    });
+
+    // Hero email button
+    document.getElementById('heroEmailBtn').addEventListener('click', function() {
+        window.location.href = 'mailto:deepavenkatesan83@gmail.com?subject=Project%20Enquiry%20from%20Website';
+    });
+
+    // PDF download button
+    document.getElementById('downloadPdf').addEventListener('click', function() {
+        // Opens the PDF file directly
+        window.open('M:/NEC Engg Services &  Capablities.pdf', '_blank');
+    });
+
+    // Proposal modal
+    const proposalBtn = document.getElementById('proposalBtn');
+    const proposalModal = document.getElementById('proposalModal');
+    const closeModal = document.getElementById('closeModal');
+    
+    proposalBtn.addEventListener('click', () => {
+        proposalModal.style.display = 'flex';
+    });
+    
+    closeModal.addEventListener('click', () => {
+        proposalModal.style.display = 'none';
+    });
+    
+    window.addEventListener('click', (e) => {
+        if (e.target === proposalModal) {
+            proposalModal.style.display = 'none';
+        }
+    });
+    
+    // Proposal form submission
+    document.getElementById("submitProposal").addEventListener("click", function() {
+        const name = document.getElementById('p-name').value.trim();
+        const company = document.getElementById('p-company').value.trim();
+        const email = document.getElementById('p-email').value.trim();
+        const phone = document.getElementById('p-phone').value.trim();
+        const requirements = document.getElementById('p-requirements').value.trim();
+        
+        if (!name || !email || !requirements) {
+            showNotification('Please fill in all required fields.', true);
+            return;
+        }
+
+        document.getElementById("proposalLoader").style.display = "block";
+        document.getElementById("proposalStatus").style.display = "none";
+
+        emailjs.send("service_b7tmal8", "template_proposal", {
+            from_name: name,
+            from_email: email,
+            company: company,
+            phone: phone,
+            message: requirements,
+            to_email: "arunganesh0811@gmail.com"
+        }).then(() => {
+            showLoader("proposalLoader", "proposalStatus", "✅ Proposal Request Sent Successfully!", "green");
+            document.getElementById('p-name').value = '';
+            document.getElementById('p-company').value = '';
+            document.getElementById('p-email').value = '';
+            document.getElementById('p-phone').value = '';
+            document.getElementById('p-requirements').value = '';
+        }).catch(() => {
+            showLoader("proposalLoader", "proposalStatus", "❌ Error sending proposal request.", "red");
+        });
+    });
+
+    // Small accessibility: make details accessible via keyboard
+    document.querySelectorAll('.acc-item summary').forEach(s => {
+        s.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                s.parentElement.open = !s.parentElement.open;
+            }
+        });
+    });
+
+    // Add animation on scroll
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    // Observe cards for animation
+    document.querySelectorAll('.card').forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        observer.observe(card);
+    });
+
+    // Gallery item animations
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    galleryItems.forEach((item, index) => {
+        item.style.animationDelay = `${index * 0.1}s`;
+    });
+
+    // Lightbox functionality
+    document.querySelectorAll('.gallery-item img').forEach(img => {
+        img.addEventListener('click', () => {
+            const lightbox = document.createElement('div');
+            lightbox.classList.add('lightbox');
+            lightbox.innerHTML = `<img src="${img.src}" alt=""><span class="close">&times;</span>`;
+            document.body.appendChild(lightbox);
+            lightbox.querySelector('.close').addEventListener('click', () => lightbox.remove());
+        });
+    });
+</script>
+</body>
+</html>
